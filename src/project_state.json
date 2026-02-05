@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Project has shifted from the RG Leathers e-commerce storefront to building an attractive marketing website for a consulting business named \"Beecons Consulting\".",
+  "existing_features": [
+    {
+      "id": "IF-1",
+      "title": "Internet Identity authentication (login/logout + identity persistence)",
+      "synonyms": [
+        "InternetIdentityProvider",
+        "II auth"
+      ],
+      "description": "Provides a React context for Internet Identity authentication using @dfinity/auth-client, supporting login, logout/clear, identity restoration on reload, and login status flags for UI gating.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-2",
+      "title": "Identity-aware backend actor creation and query invalidation",
+      "synonyms": [
+        "useActor",
+        "actor recreation"
+      ],
+      "description": "Creates an anonymous or authenticated backend actor depending on Internet Identity state. On authenticated actor creation it calls _initializeAccessControlWithSecret using a secret token from the URL hash/session. When the actor changes, all non-actor React Query caches are invalidated and refetched.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-3",
+      "title": "Role-based access control (admin/user/guest) with bootstrap admin token",
+      "synonyms": [
+        "AccessControl",
+        "authorization mixin"
+      ],
+      "description": "Backend access control assigns roles to principals. The first registered principal with the correct admin token becomes admin; others become users. Includes APIs to query caller role, check admin status, and assign roles (admin-only).",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-4",
+      "title": "User profile management with first-time setup modal",
+      "synonyms": [
+        "UserProfile",
+        "ProfileSetupModal"
+      ],
+      "description": "Backend supports saving and fetching user profiles (name/email) with user-only permission checks. Frontend automatically prompts authenticated users without a profile to complete profile setup via a modal and persists it via mutation.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-5",
+      "title": "Product catalog retrieval (all products, featured products, single product)",
+      "synonyms": [
+        "getProducts",
+        "getFeaturedProducts",
+        "getProduct"
+      ],
+      "description": "Backend stores products and exposes query APIs to list all products, list featured items, and fetch a single product by id. Frontend pages consume these via React Query hooks and render product grids and product cards.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-6",
+      "title": "Product discovery: search, related products, and multi-criteria filtering",
+      "synonyms": [
+        "searchProducts",
+        "getRelatedProducts",
+        "filterProductsByCriteria"
+      ],
+      "description": "Backend supports full-text search on name/description, recommends related products by matching collection, and provides filtering by optional criteria (min/max price, size, collection, search text). Frontend implements catalog search and sorting, and includes a hook for multi-criteria filtering.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-7",
+      "title": "Product detail experience (gallery, size/quantity selection, add-to-cart)",
+      "synonyms": [
+        "ProductDetailPage"
+      ],
+      "description": "Displays product images (via blob direct URLs with a fallback image), featured badge, description/additional info, collection tag, size selection, quantity selection, and add-to-cart action with inventory-based disabling and low-stock messaging. Also shows related products.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-8",
+      "title": "Persistent shopping cart with quantity controls",
+      "synonyms": [
+        "Zustand cartStore",
+        "cart persistence"
+      ],
+      "description": "Implements a client-side cart using Zustand with persistence. Supports add, remove, update quantity, clear cart, and shows cart summary with free-shipping threshold logic and authenticated-gated checkout navigation.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-9",
+      "title": "Checkout flow and order summary UI",
+      "synonyms": [
+        "CheckoutPage"
+      ],
+      "description": "Checkout page collects shipping information, pre-fills name/email from user profile, computes subtotal/shipping/total, builds line items (including optional shipping line item), and initiates payment via Stripe Checkout session creation.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-10",
+      "title": "Stripe configuration management (admin-only)",
+      "synonyms": [
+        "StripeSetupPage",
+        "setStripeConfiguration"
+      ],
+      "description": "Admins can configure Stripe via secret key and allowed shipping countries. Backend stores Stripe configuration and exposes isStripeConfigured for UI gating; frontend provides admin-only setup/reconfiguration flows and status display in admin dashboard.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-11",
+      "title": "Stripe Checkout session creation via IC HTTP outcalls",
+      "synonyms": [
+        "createCheckoutSession",
+        "http-outcalls"
+      ],
+      "description": "Backend builds a Stripe Checkout session request body, calls Stripe API endpoints using IC http_request outcalls with an HTTP transform function, and returns session details. Frontend creates a session and redirects the browser to the returned Stripe Checkout URL.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-12",
+      "title": "Payment outcome pages (success and cancellation)",
+      "synonyms": [
+        "PaymentSuccessPage",
+        "PaymentFailurePage"
+      ],
+      "description": "Dedicated routes/pages confirm payment success or cancellation and provide navigation back to the store or cart.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-13",
+      "title": "Admin dashboard for product management and store settings",
+      "synonyms": [
+        "AdminPage",
+        "product CRUD UI"
+      ],
+      "description": "Admin-only dashboard with tabs for product management and settings. Supports listing products, launching add/edit dialog, deleting products, and navigating to Stripe setup. Uses React Query hooks for admin checks and mutations with cache invalidation.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-14",
+      "title": "Backend order creation and retrieval APIs",
+      "synonyms": [
+        "submitOrder",
+        "getOrder",
+        "getAllOrders"
+      ],
+      "description": "Backend can create and store orders (pending payment) with customer info and cart items, compute totals, and exposes APIs to retrieve an order (customer/admin) or all orders (admin). Also includes admin APIs to attach Stripe session ids and mark orders as paid.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-15",
+      "title": "Inventory management utilities",
+      "synonyms": [
+        "updateProductInventoryAfterSale",
+        "isProductAvailableInSize"
+      ],
+      "description": "Backend provides admin-only inventory decrement after sale and a query to check if a product is available in a specific size (with hard-coded valid size range).",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-16",
+      "title": "Caffeine blob storage maintenance endpoints",
+      "synonyms": [
+        "blob-storage mixin",
+        "gateway authorization"
+      ],
+      "description": "Includes endpoints to integrate with Caffeine storage primitives: update authorized gateway principals, list dead blobs for deletion (authorized callers only), confirm deletion and trigger GC, and cashier refill/top-up logic gated by the cashier principal.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-17",
+      "title": "Responsive storefront shell (header/footer, navigation, search drawer, theme support)",
+      "synonyms": [
+        "Layout",
+        "Header",
+        "Footer"
+      ],
+      "description": "Provides consistent site chrome with responsive navigation, cart badge with item count, optional admin link visibility, search overlay/drawer routing to catalog, and theme support via next-themes plus Tailwind token-based styling.",
+      "reqIds": [],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create an attractive consulting website for \"Beecons Consulting\" (marketing/landing site)",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "architectural_notes": [
+    "Frontend uses TanStack Router for client-side routing (hash-based URLs) with a shared Layout (Header/Outlet/Footer).",
+    "Frontend data access is centralized in custom React Query hooks (useQueries.ts), with cache invalidation on mutations and identity/actor changes.",
+    "Actor creation is identity-aware (Internet Identity) and is cached with infinite staleTime; changing identity invalidates/refetches all non-actor queries.",
+    "Authentication uses Internet Identity via @dfinity/auth-client with a React context provider and long-lived delegation (30 days).",
+    "Backend is a single Motoko actor composed via mixins (authorization + blob-storage maintenance endpoints).",
+    "Authorization is enforced server-side via an AccessControl state machine (admin/user/guest) with an initialization step using an environment-provided admin token.",
+    "Backend state is stored in in-memory Maps for products, orders, and user profiles (no stable persistence shown in provided code).",
+    "Stripe integration is implemented as direct Stripe API calls through IC management canister HTTP outcalls with a transform function to strip headers.",
+    "Cart state is managed client-side with Zustand + persistence middleware (local storage) and uses bigint quantities/sizes to align with candid/Nat types.",
+    "UI is built with Tailwind CSS (OKLCH token-based theming) and a component set consistent with shadcn-style primitives (Card/Button/Input/Dialogs/etc.)."
+  ],
+  "known_issues": [
+    "Stripe checkout session body builder uses a constant index in allowed countries (always writes [0]); only one country may be honored. It should increment the index for each country.",
+    "stripe.mo implements a simplistic urlEncode (only space, &, =); other reserved characters may break Stripe requests or allow malformed payloads.",
+    "CheckoutPage redirects non-admin users to /stripe-setup when Stripe is not configured, but /stripe-setup is admin-only, leading to a poor UX loop for normal users.",
+    "Backend orders/payment workflow is incomplete from an e-commerce perspective: frontend never calls submitOrder, and backend does not automatically reconcile Stripe session completion to mark orders paid or decrement inventory.",
+    "Backend state (products/orders/profiles/config) appears non-stable; data will be lost on canister upgrade unless stable memory is added elsewhere.",
+    "AccessControl.getUserRole traps for unregistered principals; if initialization is missed or fails, many queries can trap unexpectedly.",
+    "Environment variable name in blob storage cashier principal lookup appears misspelled (CAFFFEINE_STORAGE_CASHIER_PRINCIPAL), which can cause runtime traps in production.",
+    "createCheckoutSession returns JSON as Text and frontend parses with JSON.parse; this is brittle compared to returning a typed candid record.",
+    "Filter/sort logic in ProductCatalogPage uses a comparator for 'featured' that does not fully sort by featured status (returns fixed 1/-1 without comparing both items).",
+    "Two differing index.css contents are present in the provided files; this may indicate duplication or configuration drift causing inconsistent theme tokens."
+  ],
+  "isFixRequest": false,
+  "gameProjectType": "none",
+  "projectName": "Beecons Consulting",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
